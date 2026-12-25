@@ -1,5 +1,10 @@
 # Release notes
 
+## 2.0.8 (2026-12-25)
+
+The code is the same as in 2.0.7. The README, also on npm, now says what the library can do and links to the notes on
+upgrading from 1.x. Its step examples use `index`, which sets the order in version 2.
+
 ## 2.0.7 (2026-12-25)
 
 The first 2.x release for npm. The version before it on npm is 1.1.5 (August 2023); 2.0.0 to 2.0.6 were only on GitHub.

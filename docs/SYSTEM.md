@@ -761,7 +761,7 @@ Common error scenarios:
 
 ## Version Information
 
-- **Current Version:** 2.0.7
+- **Current Version:** 2.0.8
 - **License:** BSD 3-Clause
 - **Maintainer:** Likalo LLC
 - **Repository:** https://github.com/LikaloLLC/tourguide.js

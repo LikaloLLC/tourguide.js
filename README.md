@@ -21,8 +21,8 @@ npm i tourguidejs
 ```
 
 or add it from jsdelivr <br>
-https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.min.js <br>
-https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.js
+https://cdn.jsdelivr.net/npm/tourguidejs@2.0.8/tourguide.min.js <br>
+https://cdn.jsdelivr.net/npm/tourguidejs@2.0.8/tourguide.js
 
 Upgrading from 1.x? Read the [release notes](https://github.com/LikaloLLC/tourguide.js/blob/master/CHANGELOG.md) first: some options have changed.
 
