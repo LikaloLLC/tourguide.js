@@ -12,7 +12,7 @@ Want to see how it works right away? [Try on JSFiddle](https://jsfiddle.net/euge
 
 ### React
 
-You can look at some react examples here: [React examples](examples/example_reactjs).
+See [how to use it with React, Angular and Vue](docs/SYSTEM.md#integration-with-reactangularvue).
 
 ## Install Tourguide.js
 
@@ -25,6 +25,47 @@ https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.min.js <br>
 https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.js
 
 Upgrading from 1.x? Read the [release notes](https://github.com/LikaloLLC/tourguide.js/blob/master/CHANGELOG.md) first: some options have changed.
+
+## What it can do
+
+- **Point at anything on your page.** Each step highlights an element, scrolls to it smoothly and shows your text next to it, with Markdown, an image and buttons.
+- **Show a card on its own**, for a welcome or a closing message (`type: "card"`).
+- **Take its steps from where you keep them:** `data-tour` attributes in your HTML, a list in your code, or a JSON file at a URL.
+- **Run your code from a button in a step**, with action handlers.
+- **Tell your page what happens.** Listen to `start`, `step`, `action`, `stop`, `complete` and `resume`.
+- **Continue after a page load.** Store the progress where you like, and the tour goes on from the same step.
+- **Add your own kinds of step**, next to the built-in ones.
+- **Match your design** with colors, fonts and sizes in `style`.
+- **Work with the keyboard:** arrow keys, Home, End and Escape, or keys you choose.
+- **Work with TypeScript:** type definitions are included.
+
+```js
+import Tourguide from "tourguidejs";
+
+const tour = new Tourguide({
+  style: { accentColor: "#0d6efd" },
+  steps: [
+    { type: "card", title: "Welcome", content: "This takes **one minute**." },
+    {
+      selector: "#save",
+      title: "Save your work",
+      content: "Click here when you are done.",
+      actions: [{ label: "Show me an example", action: "example", primary: true }]
+    }
+  ],
+  actionHandlers: [
+    Tourguide.ActionHandler("example", (event, action, tour) => {
+      window.open("/example");
+      tour.next();
+    })
+  ]
+});
+
+tour.addEventListener("complete", () => console.log("Tour finished"));
+tour.start();
+```
+
+New in version 2, with examples: [release notes](https://github.com/LikaloLLC/tourguide.js/blob/master/CHANGELOG.md).
 
 ## Why do I need Tourguide.js
 
