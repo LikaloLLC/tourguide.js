@@ -520,7 +520,7 @@ Steps are defined directly on DOM elements using `data-tour` attributes:
 
 ```html
 <button 
-  data-tour="step: 1; title: Welcome; content: Click to get started"
+  data-tour="index: 1; title: Welcome; content: Click to get started"
   aria-label="Start"
 >
   Get Started
@@ -536,14 +536,14 @@ Steps are defined inline as JSON:
 ```javascript
 const steps = [
   {
-    step: 1,
+    index: 1,
     selector: null,
     title: "Welcome to the App",
     content: "Let me show you around.",
     image: "/images/hero.png"
   },
   {
-    step: 2,
+    index: 2,
     selector: "#dashboard-btn",
     title: "Dashboard",
     content: "This is your main dashboard."

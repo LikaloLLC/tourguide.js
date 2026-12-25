@@ -24,6 +24,8 @@ or add it from jsdelivr <br>
 https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.min.js <br>
 https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.js
 
+Upgrading from 1.x? Read the [release notes](https://github.com/LikaloLLC/tourguide.js/blob/master/CHANGELOG.md) first: some options have changed.
+
 ## Why do I need Tourguide.js
 
 Every time you build you next awesome web app, you sit back and stare lovingly at your handy-work :) But then inevitably someone comes along asking one and the same inconvenient question: *"So, how do I use it?"*
@@ -73,7 +75,7 @@ Once instantiated you can use tourguide instance a several different ways:
 Simplest approach is to read the descriptions right off the elements on page. This works best if you are using an [MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) approach in your application. Simply add tour descriptions to the [HTML](https://en.wikipedia.org/wiki/HTML) elements in your page template:
 
 ```
-<button aria-label="Collaborate" data-tour="step: 1; title: Step1; content: Lorem ipsum dolor sit amet">
+<button aria-label="Collaborate" data-tour="index: 1; title: Step1; content: Lorem ipsum dolor sit amet">
   Collaborate
 </button>
 ```
@@ -95,14 +97,14 @@ You may also write your own steps definition using [JSON](https://www.json.org/)
 `[`
 `  {`
 `    "selector": null,`
-`    "step": 1,`
+`    "index": 1,`
 `    "title": "Lets take a moment and look around Docsie library",`
 `    "content": "Click a button to advance to the next step of this tour.<br/> To stop this tour at any time click a button in the top-right corner.",`
 `    "image": "https://somehost.com/image.jpeg"`
 `  },`
 `  {`
 `    "selector": "[data-component=library]:first-of-type",`
-`    "step": 2,`
+`    "index": 2,`
 `    "title": "Shelf",`
 `    "content": "Just like a real library &lt;mark&gt;Docsie&lt;/mark&gt; starts with &lt;dfn&gt;shelves&lt;/dfn&gt;. Each &lt;dfn&gt;shelf&lt;/dfn&gt; represnts a separate collection of ideas. You may think of them as individual websites, or website sections."`
 `  }`
