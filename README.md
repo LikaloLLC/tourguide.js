@@ -21,8 +21,8 @@ npm i tourguidejs
 ```
 
 or add it from jsdelivr <br>
-https://cdn.jsdelivr.net/npm/tourguidejs@2.0.6/tourguide.min.js <br>
-https://cdn.jsdelivr.net/npm/tourguidejs@2.0.6/tourguide.js
+https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.min.js <br>
+https://cdn.jsdelivr.net/npm/tourguidejs@2.0.7/tourguide.js
 
 ## Why do I need Tourguide.js
 

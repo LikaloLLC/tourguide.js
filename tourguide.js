@@ -3,7 +3,7 @@ var Tourguide = (function (exports) {
 
     var umbrella_min = {exports: {}};
 
-    /* Umbrella JS 3.3.2 umbrellajs.com */
+    /* Umbrella JS 3.3.3 umbrellajs.com */
 
     (function (module) {
     var u=function(t,e){return this instanceof u?t instanceof u?t:((t="string"==typeof t?this.select(t,e):t)&&t.nodeName&&(t=[t]),void(this.nodes=this.slice(t))):new u(t,e)};u.prototype={get length(){return this.nodes.length}},u.prototype.nodes=[],u.prototype.addClass=function(){return this.eacharg(arguments,function(t,e){t.classList.add(e);})},u.prototype.adjacent=function(o,t,i){return "number"==typeof t&&(t=0===t?[]:new Array(t).join().split(",").map(Number.call,Number)),this.each(function(n,r){var e=document.createDocumentFragment();u(t||{}).map(function(t,e){e="function"==typeof o?o.call(this,t,e,n,r):o;return "string"==typeof e?this.generate(e):u(e)}).each(function(t){this.isInPage(t)?e.appendChild(u(t).clone().first()):e.appendChild(t);}),i.call(this,n,e);})},u.prototype.after=function(t,e){return this.adjacent(t,e,function(t,e){t.parentNode.insertBefore(e,t.nextSibling);})},u.prototype.append=function(t,e){return this.adjacent(t,e,function(t,e){t.appendChild(e);})},u.prototype.args=function(t,e,n){return (t="string"!=typeof(t="function"==typeof t?t(e,n):t)?this.slice(t).map(this.str(e,n)):t).toString().split(/[\s,]+/).filter(function(t){return t.length})},u.prototype.array=function(o){var i=this;return this.nodes.reduce(function(t,e,n){var r;return o?(r="string"==typeof(r=(r=o.call(i,e,n))||!1)?u(r):r)instanceof u&&(r=r.nodes):r=e.innerHTML,t.concat(!1!==r?r:[])},[])},u.prototype.attr=function(t,e,r){return r=r?"data-":"",this.pairs(t,e,function(t,e){return t.getAttribute(r+e)},function(t,e,n){n?t.setAttribute(r+e,n):t.removeAttribute(r+e);})},u.prototype.before=function(t,e){return this.adjacent(t,e,function(t,e){t.parentNode.insertBefore(e,t);})},u.prototype.children=function(t){return this.map(function(t){return this.slice(t.children)}).filter(t)},u.prototype.clone=function(){return this.map(function(t,e){var n=t.cloneNode(!0),r=this.getAll(n);return this.getAll(t).each(function(t,e){for(var n in this.mirror)this.mirror[n]&&this.mirror[n](t,r.nodes[e]);}),n})},u.prototype.getAll=function(t){return u([t].concat(u("*",t).nodes))},u.prototype.mirror={},u.prototype.mirror.events=function(t,e){if(t._e)for(var n in t._e)t._e[n].forEach(function(t){u(e).on(n,t.callback);});},u.prototype.mirror.select=function(t,e){u(t).is("select")&&(e.value=t.value);},u.prototype.mirror.textarea=function(t,e){u(t).is("textarea")&&(e.value=t.value);},u.prototype.closest=function(e){return this.map(function(t){do{if(u(t).is(e))return t}while((t=t.parentNode)&&t!==document)})},u.prototype.data=function(t,e){return this.attr(t,e,!0)},u.prototype.each=function(t){return this.nodes.forEach(t.bind(this)),this},u.prototype.eacharg=function(n,r){return this.each(function(e,t){this.args(n,e,t).forEach(function(t){r.call(this,e,t);},this);})},u.prototype.empty=function(){return this.each(function(t){for(;t.firstChild;)t.removeChild(t.firstChild);})},u.prototype.filter=function(e){var t=e instanceof u?function(t){return -1!==e.nodes.indexOf(t)}:"function"==typeof e?e:function(t){return t.matches=t.matches||t.msMatchesSelector||t.webkitMatchesSelector,t.matches(e||"*")};return u(this.nodes.filter(t))},u.prototype.find=function(e){return this.map(function(t){return u(e||"*",t)})},u.prototype.first=function(){return this.nodes[0]||!1},u.prototype.generate=function(t){return /^\s*<tr[> ]/.test(t)?u(document.createElement("table")).html(t).children().children().nodes:/^\s*<t(h|d)[> ]/.test(t)?u(document.createElement("table")).html(t).children().children().children().nodes:/^\s*</.test(t)?u(document.createElement("div")).html(t).children().nodes:document.createTextNode(t)},u.prototype.handle=function(){var t=this.slice(arguments).map(function(e){return "function"==typeof e?function(t){t.preventDefault(),e.apply(this,arguments);}:e},this);return this.on.apply(this,t)},u.prototype.hasClass=function(){return this.is("."+this.args(arguments).join("."))},u.prototype.html=function(e){return void 0===e?this.first().innerHTML||"":this.each(function(t){t.innerHTML=e;})},u.prototype.is=function(t){return 0<this.filter(t).length},u.prototype.isInPage=function(t){return t!==document.body&&document.body.contains(t)},u.prototype.last=function(){return this.nodes[this.length-1]||!1},u.prototype.map=function(t){return t?u(this.array(t)).unique():this},u.prototype.not=function(e){return this.filter(function(t){return !u(t).is(e||!0)})},u.prototype.off=function(t,e,n){var r=null==e&&null==n,o=null,i=e;return "string"==typeof e&&(o=e,i=n),this.eacharg(t,function(e,n){u(e._e?e._e[n]:[]).each(function(t){(r||t.orig_callback===i&&t.selector===o)&&e.removeEventListener(n,t.callback);});})},u.prototype.on=function(t,e,o){function i(t,e){try{Object.defineProperty(t,"currentTarget",{value:e,configurable:!0});}catch(t){}}var c=null,n=e;"string"==typeof e&&(c=e,n=o,e=function(n){var r=arguments;u(n.currentTarget).find(c).each(function(t){var e;t.contains(n.target)&&(e=n.currentTarget,i(n,t),o.apply(t,r),i(n,e));});});function r(t){return e.apply(this,[t].concat(t.detail||[]))}return this.eacharg(t,function(t,e){t.addEventListener(e,r),t._e=t._e||{},t._e[e]=t._e[e]||[],t._e[e].push({callback:r,orig_callback:n,selector:c});})},u.prototype.pairs=function(r,t,e,o){var n;return void 0!==t&&(n=r,(r={})[n]=t),"object"==typeof r?this.each(function(t,e){for(var n in r)"function"==typeof r[n]?o(t,n,r[n](t,e)):o(t,n,r[n]);}):this.length?e(this.first(),r):""},u.prototype.param=function(e){return Object.keys(e).map(function(t){return this.uri(t)+"="+this.uri(e[t])}.bind(this)).join("&")},u.prototype.parent=function(t){return this.map(function(t){return t.parentNode}).filter(t)},u.prototype.prepend=function(t,e){return this.adjacent(t,e,function(t,e){t.insertBefore(e,t.firstChild);})},u.prototype.remove=function(){return this.each(function(t){t.parentNode&&t.parentNode.removeChild(t);})},u.prototype.removeClass=function(){return this.eacharg(arguments,function(t,e){t.classList.remove(e);})},u.prototype.replace=function(t,e){var n=[];return this.adjacent(t,e,function(t,e){n=n.concat(this.slice(e.children)),t.parentNode.replaceChild(e,t);}),u(n)},u.prototype.scroll=function(){var t=this.first();return t&&t.scrollIntoView({behavior:"smooth"}),this},u.prototype.select=function(t,e){return t=t.replace(/^\s*/,"").replace(/\s*$/,""),/^</.test(t)?u().generate(t):(e||document).querySelectorAll(t)},u.prototype.serialize=function(){var r=this;return this.slice(this.first().elements).reduce(function(e,n){return !n.name||n.disabled||"file"===n.type||/(checkbox|radio)/.test(n.type)&&!n.checked?e:"select-multiple"===n.type?(u(n.options).each(function(t){t.selected&&(e+="&"+r.uri(n.name)+"="+r.uri(t.value));}),e):e+"&"+r.uri(n.name)+"="+r.uri(n.value)},"").slice(1)},u.prototype.siblings=function(t){return this.parent().children(t).not(this)},u.prototype.size=function(){var t=this.first();return t?t.getBoundingClientRect():null},u.prototype.slice=function(t){return t&&0!==t.length&&"string"!=typeof t&&"[object Function]"!==t.toString()?t.length?[].slice.call(t.nodes||t):[t]:[]},u.prototype.str=function(e,n){return function(t){return "function"==typeof t?t.call(this,e,n):t.toString()}},u.prototype.text=function(e){return void 0===e?this.first().textContent||"":this.each(function(t){t.textContent=e;})},u.prototype.toggleClass=function(t,e){return !!e===e?this[e?"addClass":"removeClass"](t):this.eacharg(t,function(t,e){t.classList.toggle(e);})},u.prototype.trigger=function(t){var o=this.slice(arguments).slice(1);return this.eacharg(t,function(t,e){var n,r={bubbles:!0,cancelable:!0,detail:o};try{n=new window.CustomEvent(e,r);}catch(t){(n=document.createEvent("CustomEvent")).initCustomEvent(e,!0,!0,o);}t.dispatchEvent(n);})},u.prototype.unique=function(){return u(this.nodes.reduce(function(t,e){return null!=e&&!1!==e&&-1===t.indexOf(e)?t.concat(e):t},[]))},u.prototype.uri=function(t){return encodeURIComponent(t).replace(/!/g,"%21").replace(/'/g,"%27").replace(/\(/g,"%28").replace(/\)/g,"%29").replace(/\*/g,"%2A").replace(/%20/g,"+")},u.prototype.wrap=function(t){return this.map(function(e){return u(t).each(function(t){!function(t){for(;t.firstElementChild;)t=t.firstElementChild;return u(t)}(t).append(e.cloneNode(!0)),e.parentNode.replaceChild(t,e);})})},module.exports&&(module.exports=u,module.exports.u=u);
@@ -27,8 +27,7 @@ var Tourguide = (function (exports) {
        * Creates an instance of AbstractCacheManager.
        * @param identifier - A string to identify the cache manager.
        */
-      constructor() {
-        let identifier = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "";
+      constructor(identifier = "") {
         this.identifier = identifier;
       }
       /**
@@ -134,9 +133,7 @@ var Tourguide = (function (exports) {
      * @param max - Optional maximum limit. If not provided, it defaults to the value itself.
      * @returns The clamped value between `min` and `max`.
      */
-    function clamp$1(value) {
-      let min = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : NaN;
-      let max = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : NaN;
+    function clamp$1(value, min = NaN, max = NaN) {
       min = isNaN(min) ? value : min;
       max = isNaN(max) ? value : max;
       return Math.max(min, Math.min(value, max));
@@ -261,12 +258,9 @@ var Tourguide = (function (exports) {
         return element;
       }
       _Style.setStyle = setStyle;
-      function colorObjToStyleVarString(colors) {
-        let prefix = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "--tourguide";
-        let selector = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : ":host";
+      function colorObjToStyleVarString(colors, prefix = "--tourguide", selector = ":host") {
         const styleArray = [];
-        Object.entries(colors).forEach(_ref => {
-          let [key, value] = _ref;
+        Object.entries(colors).forEach(([key, value]) => {
           const splitNameArray = [prefix];
           let prevIndex = 0;
           for (let i = 0; i < key.length; i += 1) {
@@ -298,9 +292,7 @@ var Tourguide = (function (exports) {
      * @param defaults - An optional object containing default key-value pairs.
      * @returns A new object constructed from the parsed data and defaults.
      */
-    function getDataContents() {
-      let data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "";
-      let defaults = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    function getDataContents(data = "", defaults = {}) {
       const parts = data.split(";");
       const result = {
         ...defaults
@@ -421,8 +413,7 @@ var Tourguide = (function (exports) {
      */
 
     const sides = ['top', 'right', 'bottom', 'left'];
-    const alignments = ['start', 'end'];
-    const placements = /*#__PURE__*/sides.reduce((acc, side) => acc.concat(side, side + "-" + alignments[0], side + "-" + alignments[1]), []);
+    const placements = /*#__PURE__*/sides.reduce((acc, side) => acc.concat(side, side + "-start", side + "-end"), []);
     const min = Math.min;
     const max = Math.max;
     const round = Math.round;
@@ -435,10 +426,6 @@ var Tourguide = (function (exports) {
       right: 'left',
       bottom: 'top',
       top: 'bottom'
-    };
-    const oppositeAlignmentMap = {
-      start: 'end',
-      end: 'start'
     };
     function clamp(start, value, end) {
       return max(start, min(value, end));
@@ -459,7 +446,8 @@ var Tourguide = (function (exports) {
       return axis === 'y' ? 'height' : 'width';
     }
     function getSideAxis(placement) {
-      return ['top', 'bottom'].includes(getSide(placement)) ? 'y' : 'x';
+      const firstChar = placement[0];
+      return firstChar === 't' || firstChar === 'b' ? 'y' : 'x';
     }
     function getAlignmentAxis(placement) {
       return getOppositeAxis(getSideAxis(placement));
@@ -482,28 +470,17 @@ var Tourguide = (function (exports) {
       return [getOppositeAlignmentPlacement(placement), oppositePlacement, getOppositeAlignmentPlacement(oppositePlacement)];
     }
     function getOppositeAlignmentPlacement(placement) {
-      return placement.replace(/start|end/g, alignment => oppositeAlignmentMap[alignment]);
+      return placement.includes('start') ? placement.replace('start', 'end') : placement.replace('end', 'start');
     }
-    function getSideList(side, isStart, rtl) {
-      const lr = ['left', 'right'];
-      const rl = ['right', 'left'];
-      const tb = ['top', 'bottom'];
-      const bt = ['bottom', 'top'];
-      switch (side) {
-        case 'top':
-        case 'bottom':
-          if (rtl) return isStart ? rl : lr;
-          return isStart ? lr : rl;
-        case 'left':
-        case 'right':
-          return isStart ? tb : bt;
-        default:
-          return [];
+    function getSideList(placement, isStart, rtl) {
+      if (getSideAxis(placement) === 'y') {
+        return isStart !== !!rtl ? ['left', 'right'] : ['right', 'left'];
       }
+      return isStart ? ['top', 'bottom'] : ['bottom', 'top'];
     }
     function getOppositeAxisPlacements(placement, flipAlignment, direction, rtl) {
       const alignment = getAlignment(placement);
-      let list = getSideList(getSide(placement), direction === 'start', rtl);
+      let list = getSideList(placement, direction === 'start', rtl);
       if (alignment) {
         list = list.map(side => side + "-" + alignment);
         if (flipAlignment) {
@@ -513,15 +490,16 @@ var Tourguide = (function (exports) {
       return list;
     }
     function getOppositePlacement(placement) {
-      return placement.replace(/left|right|bottom|top/g, side => oppositeSideMap[side]);
+      const side = getSide(placement);
+      return oppositeSideMap[side] + placement.slice(side.length);
     }
     function expandPaddingObject(padding) {
+      var _padding$top, _padding$right, _padding$bottom, _padding$left;
       return {
-        top: 0,
-        right: 0,
-        bottom: 0,
-        left: 0,
-        ...padding
+        top: (_padding$top = padding.top) != null ? _padding$top : 0,
+        right: (_padding$right = padding.right) != null ? _padding$right : 0,
+        bottom: (_padding$bottom = padding.bottom) != null ? _padding$bottom : 0,
+        left: (_padding$left = padding.left) != null ? _padding$left : 0
       };
     }
     function getPaddingObject(padding) {
@@ -558,145 +536,16 @@ var Tourguide = (function (exports) {
       } = _ref;
       const sideAxis = getSideAxis(placement);
       const alignmentAxis = getAlignmentAxis(placement);
+      const sideLength = getAxisLength(sideAxis);
       const alignLength = getAxisLength(alignmentAxis);
       const side = getSide(placement);
-      const isVertical = sideAxis === 'y';
-      const commonX = reference.x + reference.width / 2 - floating.width / 2;
-      const commonY = reference.y + reference.height / 2 - floating.height / 2;
+      const alignment = getAlignment(placement);
       const commonAlign = reference[alignLength] / 2 - floating[alignLength] / 2;
-      let coords;
-      switch (side) {
-        case 'top':
-          coords = {
-            x: commonX,
-            y: reference.y - floating.height
-          };
-          break;
-        case 'bottom':
-          coords = {
-            x: commonX,
-            y: reference.y + reference.height
-          };
-          break;
-        case 'right':
-          coords = {
-            x: reference.x + reference.width,
-            y: commonY
-          };
-          break;
-        case 'left':
-          coords = {
-            x: reference.x - floating.width,
-            y: commonY
-          };
-          break;
-        default:
-          coords = {
-            x: reference.x,
-            y: reference.y
-          };
-      }
-      switch (getAlignment(placement)) {
-        case 'start':
-          coords[alignmentAxis] -= commonAlign * (rtl && isVertical ? -1 : 1);
-          break;
-        case 'end':
-          coords[alignmentAxis] += commonAlign * (rtl && isVertical ? -1 : 1);
-          break;
-      }
-      return coords;
-    }
-
-    /**
-     * Computes the `x` and `y` coordinates that will place the floating element
-     * next to a given reference element.
-     *
-     * This export does not have any `platform` interface logic. You will need to
-     * write one for the platform you are using Floating UI with.
-     */
-    const computePosition$1 = async (reference, floating, config) => {
-      const {
-        placement = 'bottom',
-        strategy = 'absolute',
-        middleware = [],
-        platform
-      } = config;
-      const validMiddleware = middleware.filter(Boolean);
-      const rtl = await (platform.isRTL == null ? void 0 : platform.isRTL(floating));
-      let rects = await platform.getElementRects({
-        reference,
-        floating,
-        strategy
-      });
-      let {
-        x,
-        y
-      } = computeCoordsFromPlacement(rects, placement, rtl);
-      let statefulPlacement = placement;
-      let middlewareData = {};
-      let resetCount = 0;
-      for (let i = 0; i < validMiddleware.length; i++) {
-        const {
-          name,
-          fn
-        } = validMiddleware[i];
-        const {
-          x: nextX,
-          y: nextY,
-          data,
-          reset
-        } = await fn({
-          x,
-          y,
-          initialPlacement: placement,
-          placement: statefulPlacement,
-          strategy,
-          middlewareData,
-          rects,
-          platform,
-          elements: {
-            reference,
-            floating
-          }
-        });
-        x = nextX != null ? nextX : x;
-        y = nextY != null ? nextY : y;
-        middlewareData = {
-          ...middlewareData,
-          [name]: {
-            ...middlewareData[name],
-            ...data
-          }
-        };
-        if (reset && resetCount <= 50) {
-          resetCount++;
-          if (typeof reset === 'object') {
-            if (reset.placement) {
-              statefulPlacement = reset.placement;
-            }
-            if (reset.rects) {
-              rects = reset.rects === true ? await platform.getElementRects({
-                reference,
-                floating,
-                strategy
-              }) : reset.rects;
-            }
-            ({
-              x,
-              y
-            } = computeCoordsFromPlacement(rects, statefulPlacement, rtl));
-          }
-          i = -1;
-        }
-      }
       return {
-        x,
-        y,
-        placement: statefulPlacement,
-        strategy,
-        middlewareData
+        [sideAxis]: side === 'top' || side === 'left' ? reference[sideAxis] - floating[sideLength] : reference[sideAxis] + reference[sideLength],
+        [alignmentAxis]: reference[alignmentAxis] + reference[alignLength] / 2 - floating[alignLength] / 2 + (alignment ? commonAlign * (alignment === 'end' ? 1 : -1) * (rtl && sideAxis === 'y' ? -1 : 1) : 0)
       };
-    };
+    }
 
     /**
      * Resolves with an object of overflow side offsets that determine how much the
@@ -742,19 +591,21 @@ var Tourguide = (function (exports) {
         height: rects.floating.height
       } : rects.reference;
       const offsetParent = await (platform.getOffsetParent == null ? void 0 : platform.getOffsetParent(elements.floating));
-      const offsetScale = (await (platform.isElement == null ? void 0 : platform.isElement(offsetParent))) ? (await (platform.getScale == null ? void 0 : platform.getScale(offsetParent))) || {
-        x: 1,
-        y: 1
-      } : {
-        x: 1,
-        y: 1
-      };
       const elementClientRect = rectToClientRect(platform.convertOffsetParentRelativeRectToViewportRelativeRect ? await platform.convertOffsetParentRelativeRectToViewportRelativeRect({
         elements,
         rect,
         offsetParent,
         strategy
       }) : rect);
+
+      // A zero-length axis carries no scale, so fall back to the other one: CSS
+      // zoom is uniform, and that is the only scaling a Window offsetParent has.
+      const scaleX = rect.width ? elementClientRect.width / rect.width : 0;
+      const scaleY = rect.height ? elementClientRect.height / rect.height : 0;
+      const offsetScale = (await (platform.isElement == null ? void 0 : platform.isElement(offsetParent))) && (await (platform.getScale == null ? void 0 : platform.getScale(offsetParent))) || {
+        x: scaleX || scaleY || 1,
+        y: scaleY || scaleX || 1
+      };
       return {
         top: (clippingClientRect.top - elementClientRect.top + paddingObject.top) / offsetScale.y,
         bottom: (elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom) / offsetScale.y,
@@ -762,6 +613,104 @@ var Tourguide = (function (exports) {
         right: (elementClientRect.right - clippingClientRect.right + paddingObject.right) / offsetScale.x
       };
     }
+
+    // Maximum number of resets that can occur before bailing to avoid infinite reset loops.
+    const MAX_RESET_COUNT = 50;
+
+    /**
+     * Computes the `x` and `y` coordinates that will place the floating element
+     * next to a given reference element.
+     *
+     * This export does not have any `platform` interface logic. You will need to
+     * write one for the platform you are using Floating UI with.
+     */
+    const computePosition$1 = async (reference, floating, config) => {
+      const {
+        placement = 'bottom',
+        strategy = 'absolute',
+        middleware = [],
+        platform
+      } = config;
+      const platformWithDetectOverflow = platform.detectOverflow ? platform : {
+        ...platform,
+        detectOverflow
+      };
+      const rtl = await (platform.isRTL == null ? void 0 : platform.isRTL(floating));
+      let rects = await platform.getElementRects({
+        reference,
+        floating,
+        strategy
+      });
+      let {
+        x,
+        y
+      } = computeCoordsFromPlacement(rects, placement, rtl);
+      let statefulPlacement = placement;
+      let resetCount = 0;
+      const middlewareData = {};
+      for (let i = 0; i < middleware.length; i++) {
+        const currentMiddleware = middleware[i];
+        if (!currentMiddleware) {
+          continue;
+        }
+        const {
+          name,
+          fn
+        } = currentMiddleware;
+        const {
+          x: nextX,
+          y: nextY,
+          data,
+          reset
+        } = await fn({
+          x,
+          y,
+          initialPlacement: placement,
+          placement: statefulPlacement,
+          strategy,
+          middlewareData,
+          rects,
+          platform: platformWithDetectOverflow,
+          elements: {
+            reference,
+            floating
+          }
+        });
+        x = nextX != null ? nextX : x;
+        y = nextY != null ? nextY : y;
+        middlewareData[name] = {
+          ...middlewareData[name],
+          ...data
+        };
+        if (reset && resetCount < MAX_RESET_COUNT) {
+          resetCount++;
+          if (typeof reset === 'object') {
+            if (reset.placement) {
+              statefulPlacement = reset.placement;
+            }
+            if (reset.rects) {
+              rects = reset.rects === true ? await platform.getElementRects({
+                reference,
+                floating,
+                strategy
+              }) : reset.rects;
+            }
+            ({
+              x,
+              y
+            } = computeCoordsFromPlacement(rects, statefulPlacement, rtl));
+          }
+          i = -1;
+        }
+      }
+      return {
+        x,
+        y,
+        placement: statefulPlacement,
+        strategy,
+        middlewareData
+      };
+    };
 
     /**
      * Provides data to position an inner element of the floating element so that it
@@ -773,8 +722,6 @@ var Tourguide = (function (exports) {
       options,
       async fn(state) {
         const {
-          x,
-          y,
           placement,
           rects,
           platform,
@@ -790,10 +737,6 @@ var Tourguide = (function (exports) {
           return {};
         }
         const paddingObject = getPaddingObject(padding);
-        const coords = {
-          x,
-          y
-        };
         const axis = getAlignmentAxis(placement);
         const length = getAxisLength(axis);
         const arrowDimensions = await platform.getDimensions(element);
@@ -801,8 +744,8 @@ var Tourguide = (function (exports) {
         const minProp = isYAxis ? 'top' : 'left';
         const maxProp = isYAxis ? 'bottom' : 'right';
         const clientProp = isYAxis ? 'clientHeight' : 'clientWidth';
-        const endDiff = rects.reference[length] + rects.reference[axis] - coords[axis] - rects.floating[length];
-        const startDiff = coords[axis] - rects.reference[axis];
+        const endDiff = rects.reference[length] + rects.reference[axis] - state[axis] - rects.floating[length];
+        const startDiff = state[axis] - rects.reference[axis];
         const arrowOffsetParent = await (platform.getOffsetParent == null ? void 0 : platform.getOffsetParent(element));
         let clientSize = arrowOffsetParent ? arrowOffsetParent[clientProp] : 0;
 
@@ -820,19 +763,18 @@ var Tourguide = (function (exports) {
 
         // Make sure the arrow doesn't overflow the floating element if the center
         // point is outside the floating element's bounds.
-        const min$1 = minPadding;
         const max = clientSize - arrowDimensions[length] - maxPadding;
         const center = clientSize / 2 - arrowDimensions[length] / 2 + centerToReference;
-        const offset = clamp(min$1, center, max);
+        const offset = clamp(minPadding, center, max);
 
         // If the reference is small enough that the arrow's padding causes it to
         // to point to nothing for an aligned placement, adjust the offset of the
         // floating element itself. To ensure `shift()` continues to take action,
         // a single reset is performed when this is true.
-        const shouldAddOffset = !middlewareData.arrow && getAlignment(placement) != null && center !== offset && rects.reference[length] / 2 - (center < min$1 ? minPadding : maxPadding) - arrowDimensions[length] / 2 < 0;
-        const alignmentOffset = shouldAddOffset ? center < min$1 ? center - min$1 : center - max : 0;
+        const shouldAddOffset = !middlewareData.arrow && getAlignment(placement) != null && center !== offset && rects.reference[length] / 2 - (center < minPadding ? minPadding : maxPadding) - arrowDimensions[length] / 2 < 0;
+        const alignmentOffset = shouldAddOffset ? center < minPadding ? center - minPadding : center - max : 0;
         return {
-          [axis]: coords[axis] + alignmentOffset,
+          [axis]: state[axis] + alignmentOffset,
           data: {
             [axis]: offset,
             centerOffset: center - offset - alignmentOffset,
@@ -846,13 +788,7 @@ var Tourguide = (function (exports) {
     });
 
     function getPlacementList(alignment, autoAlignment, allowedPlacements) {
-      const allowedPlacementsSortedByAlignment = alignment ? [...allowedPlacements.filter(placement => getAlignment(placement) === alignment), ...allowedPlacements.filter(placement => getAlignment(placement) !== alignment)] : allowedPlacements.filter(placement => getSide(placement) === placement);
-      return allowedPlacementsSortedByAlignment.filter(placement => {
-        if (alignment) {
-          return getAlignment(placement) === alignment || (autoAlignment ? getOppositeAlignmentPlacement(placement) !== placement : false);
-        }
-        return true;
-      });
+      return alignment ? [...allowedPlacements.filter(placement => getAlignment(placement) === alignment), ...(autoAlignment ? allowedPlacements.filter(placement => getAlignment(placement) === getOppositeAlignmentPlacement(alignment)) : [])] : allowedPlacements.filter(placement => getSide(placement) === placement);
     }
     /**
      * Optimizes the visibility of the floating element by choosing the placement
@@ -868,7 +804,7 @@ var Tourguide = (function (exports) {
         name: 'autoPlacement',
         options,
         async fn(state) {
-          var _middlewareData$autoP, _middlewareData$autoP2, _placementsThatFitOnE;
+          var _middlewareData$autoP, _middlewareData$autoP2;
           const {
             rects,
             middlewareData,
@@ -884,13 +820,11 @@ var Tourguide = (function (exports) {
             ...detectOverflowOptions
           } = evaluate(options, state);
           const placements$1 = alignment !== undefined || allowedPlacements === placements ? getPlacementList(alignment || null, autoAlignment, allowedPlacements) : allowedPlacements;
-          const overflow = await detectOverflow(state, detectOverflowOptions);
           const currentIndex = ((_middlewareData$autoP = middlewareData.autoPlacement) == null ? void 0 : _middlewareData$autoP.index) || 0;
           const currentPlacement = placements$1[currentIndex];
           if (currentPlacement == null) {
             return {};
           }
-          const alignmentSides = getAlignmentSides(currentPlacement, rects, await (platform.isRTL == null ? void 0 : platform.isRTL(elements.floating)));
 
           // Make `computeCoords` start from the right place.
           if (placement !== currentPlacement) {
@@ -900,39 +834,31 @@ var Tourguide = (function (exports) {
               }
             };
           }
+          const overflow = await platform.detectOverflow(state, detectOverflowOptions);
+          const alignmentSides = getAlignmentSides(currentPlacement, rects, await (platform.isRTL == null ? void 0 : platform.isRTL(elements.floating)));
           const currentOverflows = [overflow[getSide(currentPlacement)], overflow[alignmentSides[0]], overflow[alignmentSides[1]]];
           const allOverflows = [...(((_middlewareData$autoP2 = middlewareData.autoPlacement) == null ? void 0 : _middlewareData$autoP2.overflows) || []), {
             placement: currentPlacement,
             overflows: currentOverflows
           }];
           const nextPlacement = placements$1[currentIndex + 1];
-
-          // There are more placements to check.
-          if (nextPlacement) {
-            return {
-              data: {
-                index: currentIndex + 1,
-                overflows: allOverflows
-              },
-              reset: {
-                placement: nextPlacement
-              }
+          let resetPlacement = nextPlacement;
+          if (!nextPlacement) {
+            // Check along the mainAxis and main crossAxis side, or only the mainAxis.
+            const getSpace = _ref => {
+              let {
+                placement,
+                overflows
+              } = _ref;
+              return getAlignment(placement) && crossAxis ? overflows[0] + overflows[1] : overflows[0];
             };
+            const placementsSortedByMostSpace = [...allOverflows].sort((a, b) => getSpace(a) - getSpace(b));
+            resetPlacement = (placementsSortedByMostSpace.find(d => d.overflows
+            // Aligned placements should not check their opposite crossAxis
+            // side.
+            .slice(0, getAlignment(d.placement) ? 2 : 3).every(v => v <= 0)) || placementsSortedByMostSpace[0]).placement;
           }
-          const placementsSortedByMostSpace = allOverflows.map(d => {
-            const alignment = getAlignment(d.placement);
-            return [d.placement, alignment && crossAxis ?
-            // Check along the mainAxis and main crossAxis side.
-            d.overflows.slice(0, 2).reduce((acc, v) => acc + v, 0) :
-            // Check only the mainAxis.
-            d.overflows[0], d.overflows];
-          }).sort((a, b) => a[1] - b[1]);
-          const placementsThatFitOnEachSide = placementsSortedByMostSpace.filter(d => d[2].slice(0,
-          // Aligned placements should not check their opposite crossAxis
-          // side.
-          getAlignment(d[0]) ? 2 : 3).every(v => v <= 0));
-          const resetPlacement = ((_placementsThatFitOnE = placementsThatFitOnEachSide[0]) == null ? void 0 : _placementsThatFitOnE[0]) || placementsSortedByMostSpace[0][0];
-          if (resetPlacement !== placement) {
+          if (nextPlacement || resetPlacement !== placement) {
             return {
               data: {
                 index: currentIndex + 1,
@@ -998,7 +924,7 @@ var Tourguide = (function (exports) {
             fallbackPlacements.push(...getOppositeAxisPlacements(initialPlacement, flipAlignment, fallbackAxisSideDirection, rtl));
           }
           const placements = [initialPlacement, ...fallbackPlacements];
-          const overflow = await detectOverflow(state, detectOverflowOptions);
+          const overflow = await platform.detectOverflow(state, detectOverflowOptions);
           const overflows = [];
           let overflowsData = ((_middlewareData$flip = middlewareData.flip) == null ? void 0 : _middlewareData$flip.overflows) || [];
           if (checkMainAxis) {
@@ -1019,16 +945,22 @@ var Tourguide = (function (exports) {
             const nextIndex = (((_middlewareData$flip2 = middlewareData.flip) == null ? void 0 : _middlewareData$flip2.index) || 0) + 1;
             const nextPlacement = placements[nextIndex];
             if (nextPlacement) {
-              // Try next placement and re-run the lifecycle.
-              return {
-                data: {
-                  index: nextIndex,
-                  overflows: overflowsData
-                },
-                reset: {
-                  placement: nextPlacement
-                }
-              };
+              const ignoreCrossAxisOverflow = checkCrossAxis === 'alignment' ? initialSideAxis !== getSideAxis(nextPlacement) : false;
+              if (!ignoreCrossAxisOverflow ||
+              // We leave the current main axis only if every placement on that axis
+              // overflows the main axis.
+              overflowsData.every(d => getSideAxis(d.placement) === initialSideAxis ? d.overflows[0] > 0 : true)) {
+                // Try next placement and re-run the lifecycle.
+                return {
+                  data: {
+                    index: nextIndex,
+                    overflows: overflowsData
+                  },
+                  reset: {
+                    placement: nextPlacement
+                  }
+                };
+              }
             }
 
             // First, find the candidates that fit on the mainAxis side of overflow,
@@ -1037,28 +969,17 @@ var Tourguide = (function (exports) {
 
             // Otherwise fallback.
             if (!resetPlacement) {
-              switch (fallbackStrategy) {
-                case 'bestFit':
-                  {
-                    var _overflowsData$filter2;
-                    const placement = (_overflowsData$filter2 = overflowsData.filter(d => {
-                      if (hasFallbackAxisSideDirection) {
-                        const currentSideAxis = getSideAxis(d.placement);
-                        return currentSideAxis === initialSideAxis ||
-                        // Create a bias to the `y` side axis due to horizontal
-                        // reading directions favoring greater width.
-                        currentSideAxis === 'y';
-                      }
-                      return true;
-                    }).map(d => [d.placement, d.overflows.filter(overflow => overflow > 0).reduce((acc, overflow) => acc + overflow, 0)]).sort((a, b) => a[1] - b[1])[0]) == null ? void 0 : _overflowsData$filter2[0];
-                    if (placement) {
-                      resetPlacement = placement;
-                    }
-                    break;
-                  }
-                case 'initialPlacement':
-                  resetPlacement = initialPlacement;
-                  break;
+              if (fallbackStrategy === 'bestFit') {
+                var _overflowsData$filter2;
+                resetPlacement = (_overflowsData$filter2 = overflowsData.filter(d => {
+                  const currentSideAxis = getSideAxis(d.placement);
+                  return !hasFallbackAxisSideDirection || currentSideAxis === initialSideAxis ||
+                  // Create a bias to the `y` side axis due to horizontal
+                  // reading directions favoring greater width.
+                  currentSideAxis === 'y';
+                }).map(d => [d.placement, d.overflows.reduce((acc, overflow) => acc + (overflow > 0 ? overflow : 0), 0)]).sort((a, b) => a[1] - b[1])[0]) == null ? void 0 : _overflowsData$filter2[0];
+              } else if (fallbackStrategy === 'initialPlacement') {
+                resetPlacement = initialPlacement;
               }
             }
             if (placement !== resetPlacement) {
@@ -1099,61 +1020,43 @@ var Tourguide = (function (exports) {
         options,
         async fn(state) {
           const {
-            rects
+            rects,
+            platform
           } = state;
           const {
             strategy = 'referenceHidden',
             ...detectOverflowOptions
           } = evaluate(options, state);
-          switch (strategy) {
-            case 'referenceHidden':
-              {
-                const overflow = await detectOverflow(state, {
-                  ...detectOverflowOptions,
-                  elementContext: 'reference'
-                });
-                const offsets = getSideOffsets(overflow, rects.reference);
-                return {
-                  data: {
-                    referenceHiddenOffsets: offsets,
-                    referenceHidden: isAnySideFullyClipped(offsets)
-                  }
-                };
-              }
-            case 'escaped':
-              {
-                const overflow = await detectOverflow(state, {
-                  ...detectOverflowOptions,
-                  altBoundary: true
-                });
-                const offsets = getSideOffsets(overflow, rects.floating);
-                return {
-                  data: {
-                    escapedOffsets: offsets,
-                    escaped: isAnySideFullyClipped(offsets)
-                  }
-                };
-              }
-            default:
-              {
-                return {};
-              }
-          }
+          const escaped = strategy === 'escaped';
+          const overflow = await platform.detectOverflow(state, {
+            ...detectOverflowOptions,
+            ...(escaped ? {
+              altBoundary: true
+            } : {
+              elementContext: 'reference'
+            })
+          });
+          const offsets = getSideOffsets(overflow, escaped ? rects.floating : rects.reference);
+          return {
+            data: {
+              [strategy + "Offsets"]: offsets,
+              [strategy]: isAnySideFullyClipped(offsets)
+            }
+          };
         }
       };
     };
 
+    function getClientRect(left, top, right, bottom) {
+      return rectToClientRect({
+        x: left,
+        y: top,
+        width: right - left,
+        height: bottom - top
+      });
+    }
     function getBoundingRect(rects) {
-      const minX = min(...rects.map(rect => rect.left));
-      const minY = min(...rects.map(rect => rect.top));
-      const maxX = max(...rects.map(rect => rect.right));
-      const maxY = max(...rects.map(rect => rect.bottom));
-      return {
-        x: minX,
-        y: minY,
-        width: maxX - minX,
-        height: maxY - minY
-      };
+      return getClientRect(min(...rects.map(rect => rect.left)), min(...rects.map(rect => rect.top)), max(...rects.map(rect => rect.right)), max(...rects.map(rect => rect.bottom)));
     }
     function getRectsByLine(rects) {
       const sortedRects = rects.slice().sort((a, b) => a.y - b.y);
@@ -1168,7 +1071,7 @@ var Tourguide = (function (exports) {
         }
         prevRect = rect;
       }
-      return groups.map(rect => rectToClientRect(getBoundingRect(rect)));
+      return groups.map(getBoundingRect);
     }
     /**
      * Provides improved positioning for inline reference elements that can span
@@ -1199,12 +1102,19 @@ var Tourguide = (function (exports) {
             y
           } = evaluate(options, state);
           const nativeClientRects = Array.from((await (platform.getClientRects == null ? void 0 : platform.getClientRects(elements.reference))) || []);
+
+          // No rects (e.g. a hidden or detached reference, or a collapsed range) —
+          // keep the existing reference rect rather than resetting to an invalid
+          // one with non-finite values.
+          if (!nativeClientRects.length) {
+            return {};
+          }
           const clientRects = getRectsByLine(nativeClientRects);
-          const fallback = rectToClientRect(getBoundingRect(nativeClientRects));
+          const fallback = getBoundingRect(nativeClientRects);
           const paddingObject = getPaddingObject(padding);
           function getBoundingClientRect() {
             // There are two rects and they are disjoined.
-            if (clientRects.length === 2 && clientRects[0].left > clientRects[1].right && x != null && y != null) {
+            if (clientRects.length === 2 && (clientRects[0].left > clientRects[1].right || clientRects[1].left > clientRects[0].right) && x != null && y != null) {
               // Find the first rect in which the point is fully inside.
               return clientRects.find(rect => x > rect.left - paddingObject.left && x < rect.right + paddingObject.right && y > rect.top - paddingObject.top && y < rect.bottom + paddingObject.bottom) || fallback;
             }
@@ -1214,44 +1124,17 @@ var Tourguide = (function (exports) {
               if (getSideAxis(placement) === 'y') {
                 const firstRect = clientRects[0];
                 const lastRect = clientRects[clientRects.length - 1];
-                const isTop = getSide(placement) === 'top';
-                const top = firstRect.top;
-                const bottom = lastRect.bottom;
-                const left = isTop ? firstRect.left : lastRect.left;
-                const right = isTop ? firstRect.right : lastRect.right;
-                const width = right - left;
-                const height = bottom - top;
-                return {
-                  top,
-                  bottom,
+                const {
                   left,
-                  right,
-                  width,
-                  height,
-                  x: left,
-                  y: top
-                };
+                  right
+                } = getSide(placement) === 'top' ? firstRect : lastRect;
+                return getClientRect(left, firstRect.top, right, lastRect.bottom);
               }
               const isLeftSide = getSide(placement) === 'left';
               const maxRight = max(...clientRects.map(rect => rect.right));
               const minLeft = min(...clientRects.map(rect => rect.left));
               const measureRects = clientRects.filter(rect => isLeftSide ? rect.left === minLeft : rect.right === maxRight);
-              const top = measureRects[0].top;
-              const bottom = measureRects[measureRects.length - 1].bottom;
-              const left = minLeft;
-              const right = maxRight;
-              const width = right - left;
-              const height = bottom - top;
-              return {
-                top,
-                bottom,
-                left,
-                right,
-                width,
-                height,
-                x: left,
-                y: top
-              };
+              return getClientRect(minLeft, measureRects[0].top, maxRight, measureRects[measureRects.length - 1].bottom);
             }
             return fallback;
           }
@@ -1274,6 +1157,8 @@ var Tourguide = (function (exports) {
       };
     };
 
+    const originSides = /*#__PURE__*/new Set(['left', 'top']);
+
     // For type backwards-compatibility, the `OffsetOptions` type was also
     // Derivable.
 
@@ -1287,24 +1172,19 @@ var Tourguide = (function (exports) {
       const side = getSide(placement);
       const alignment = getAlignment(placement);
       const isVertical = getSideAxis(placement) === 'y';
-      const mainAxisMulti = ['left', 'top'].includes(side) ? -1 : 1;
+      const mainAxisMulti = originSides.has(side) ? -1 : 1;
       const crossAxisMulti = rtl && isVertical ? -1 : 1;
       const rawValue = evaluate(options, state);
-
-      // eslint-disable-next-line prefer-const
-      let {
-        mainAxis,
-        crossAxis,
-        alignmentAxis
-      } = typeof rawValue === 'number' ? {
-        mainAxis: rawValue,
-        crossAxis: 0,
-        alignmentAxis: null
-      } : {
-        mainAxis: rawValue.mainAxis || 0,
-        crossAxis: rawValue.crossAxis || 0,
-        alignmentAxis: rawValue.alignmentAxis
-      };
+      let mainAxis;
+      let crossAxis = 0;
+      let alignmentAxis;
+      if (typeof rawValue === 'number') {
+        mainAxis = rawValue;
+      } else {
+        mainAxis = rawValue.mainAxis || 0;
+        crossAxis = rawValue.crossAxis || 0;
+        alignmentAxis = rawValue.alignmentAxis;
+      }
       if (alignment && typeof alignmentAxis === 'number') {
         crossAxis = alignment === 'end' ? alignmentAxis * -1 : alignmentAxis;
       }
@@ -1374,7 +1254,8 @@ var Tourguide = (function (exports) {
           const {
             x,
             y,
-            placement
+            placement,
+            platform
           } = state;
           const {
             mainAxis: checkMainAxis = true,
@@ -1393,28 +1274,17 @@ var Tourguide = (function (exports) {
             },
             ...detectOverflowOptions
           } = evaluate(options, state);
-          const coords = {
-            x,
-            y
-          };
-          const overflow = await detectOverflow(state, detectOverflowOptions);
-          const crossAxis = getSideAxis(getSide(placement));
+          const overflow = await platform.detectOverflow(state, detectOverflowOptions);
+          const crossAxis = getSideAxis(placement);
           const mainAxis = getOppositeAxis(crossAxis);
-          let mainAxisCoord = coords[mainAxis];
-          let crossAxisCoord = coords[crossAxis];
+          let mainAxisCoord = state[mainAxis];
+          let crossAxisCoord = state[crossAxis];
+          const clampCoord = (axis, coord) => clamp(coord + overflow[axis === 'y' ? 'top' : 'left'], coord, coord - overflow[axis === 'y' ? 'bottom' : 'right']);
           if (checkMainAxis) {
-            const minSide = mainAxis === 'y' ? 'top' : 'left';
-            const maxSide = mainAxis === 'y' ? 'bottom' : 'right';
-            const min = mainAxisCoord + overflow[minSide];
-            const max = mainAxisCoord - overflow[maxSide];
-            mainAxisCoord = clamp(min, mainAxisCoord, max);
+            mainAxisCoord = clampCoord(mainAxis, mainAxisCoord);
           }
           if (checkCrossAxis) {
-            const minSide = crossAxis === 'y' ? 'top' : 'left';
-            const maxSide = crossAxis === 'y' ? 'bottom' : 'right';
-            const min = crossAxisCoord + overflow[minSide];
-            const max = crossAxisCoord - overflow[maxSide];
-            crossAxisCoord = clamp(min, crossAxisCoord, max);
+            crossAxisCoord = clampCoord(crossAxis, crossAxisCoord);
           }
           const limitedCoords = limiter.fn({
             ...state,
@@ -1446,8 +1316,6 @@ var Tourguide = (function (exports) {
         options,
         fn(state) {
           const {
-            x,
-            y,
             placement,
             rects,
             middlewareData
@@ -1457,27 +1325,21 @@ var Tourguide = (function (exports) {
             mainAxis: checkMainAxis = true,
             crossAxis: checkCrossAxis = true
           } = evaluate(options, state);
-          const coords = {
-            x,
-            y
-          };
           const crossAxis = getSideAxis(placement);
           const mainAxis = getOppositeAxis(crossAxis);
-          let mainAxisCoord = coords[mainAxis];
-          let crossAxisCoord = coords[crossAxis];
+          let mainAxisCoord = state[mainAxis];
+          let crossAxisCoord = state[crossAxis];
           const rawOffset = evaluate(offset, state);
-          const computedOffset = typeof rawOffset === 'number' ? {
-            mainAxis: rawOffset,
-            crossAxis: 0
-          } : {
-            mainAxis: 0,
-            crossAxis: 0,
-            ...rawOffset
-          };
+          const {
+            mainAxis: mainAxisOffset = 0,
+            crossAxis: crossAxisOffset = 0
+          } = typeof rawOffset === 'number' ? {
+            mainAxis: rawOffset
+          } : rawOffset;
           if (checkMainAxis) {
             const len = mainAxis === 'y' ? 'height' : 'width';
-            const limitMin = rects.reference[mainAxis] - rects.floating[len] + computedOffset.mainAxis;
-            const limitMax = rects.reference[mainAxis] + rects.reference[len] - computedOffset.mainAxis;
+            const limitMin = rects.reference[mainAxis] - rects.floating[len] + mainAxisOffset;
+            const limitMax = rects.reference[mainAxis] + rects.reference[len] - mainAxisOffset;
             if (mainAxisCoord < limitMin) {
               mainAxisCoord = limitMin;
             } else if (mainAxisCoord > limitMax) {
@@ -1485,11 +1347,12 @@ var Tourguide = (function (exports) {
             }
           }
           if (checkCrossAxis) {
-            var _middlewareData$offse, _middlewareData$offse2;
+            var _middlewareData$offse;
             const len = mainAxis === 'y' ? 'width' : 'height';
-            const isOriginSide = ['top', 'left'].includes(getSide(placement));
-            const limitMin = rects.reference[crossAxis] - rects.floating[len] + (isOriginSide ? ((_middlewareData$offse = middlewareData.offset) == null ? void 0 : _middlewareData$offse[crossAxis]) || 0 : 0) + (isOriginSide ? 0 : computedOffset.crossAxis);
-            const limitMax = rects.reference[crossAxis] + rects.reference[len] + (isOriginSide ? 0 : ((_middlewareData$offse2 = middlewareData.offset) == null ? void 0 : _middlewareData$offse2[crossAxis]) || 0) - (isOriginSide ? computedOffset.crossAxis : 0);
+            const isOriginSide = originSides.has(getSide(placement));
+            const offsetData = ((_middlewareData$offse = middlewareData.offset) == null ? void 0 : _middlewareData$offse[crossAxis]) || 0;
+            const limitMin = rects.reference[crossAxis] - rects.floating[len] + (isOriginSide ? offsetData : crossAxisOffset);
+            const limitMax = rects.reference[crossAxis] + rects.reference[len] + (isOriginSide ? -crossAxisOffset : offsetData);
             if (crossAxisCoord < limitMin) {
               crossAxisCoord = limitMin;
             } else if (crossAxisCoord > limitMax) {
@@ -1503,6 +1366,12 @@ var Tourguide = (function (exports) {
         }
       };
     };
+
+    // Method syntax keeps callback parameters bivariant, but expressing the
+    // explicit `| undefined` required by `exactOptionalPropertyTypes` needs
+    // property syntax, which is contravariant under `strictFunctionTypes`.
+    // Extracting the function from a method position restores that bivariance so
+    // consumers can still assign callbacks with narrower parameter types.
 
     /**
      * Provides data that allows you to change the size of the floating element —
@@ -1518,7 +1387,6 @@ var Tourguide = (function (exports) {
         name: 'size',
         options,
         async fn(state) {
-          var _state$middlewareData, _state$middlewareData2;
           const {
             placement,
             rects,
@@ -1529,7 +1397,7 @@ var Tourguide = (function (exports) {
             apply = () => {},
             ...detectOverflowOptions
           } = evaluate(options, state);
-          const overflow = await detectOverflow(state, detectOverflowOptions);
+          const overflow = await platform.detectOverflow(state, detectOverflowOptions);
           const side = getSide(placement);
           const alignment = getAlignment(placement);
           const isYAxis = getSideAxis(placement) === 'y';
@@ -1539,7 +1407,7 @@ var Tourguide = (function (exports) {
           } = rects.floating;
           let heightSide;
           let widthSide;
-          if (side === 'top' || side === 'bottom') {
+          if (isYAxis) {
             heightSide = side;
             widthSide = alignment === ((await (platform.isRTL == null ? void 0 : platform.isRTL(elements.floating))) ? 'start' : 'end') ? 'left' : 'right';
           } else {
@@ -1550,24 +1418,21 @@ var Tourguide = (function (exports) {
           const maximumClippingWidth = width - overflow.left - overflow.right;
           const overflowAvailableHeight = min(height - overflow[heightSide], maximumClippingHeight);
           const overflowAvailableWidth = min(width - overflow[widthSide], maximumClippingWidth);
-          const noShift = !state.middlewareData.shift;
+          const shiftData = state.middlewareData.shift;
+          const noShift = !shiftData;
           let availableHeight = overflowAvailableHeight;
           let availableWidth = overflowAvailableWidth;
-          if ((_state$middlewareData = state.middlewareData.shift) != null && _state$middlewareData.enabled.x) {
+          if (shiftData != null && shiftData.enabled.x) {
             availableWidth = maximumClippingWidth;
           }
-          if ((_state$middlewareData2 = state.middlewareData.shift) != null && _state$middlewareData2.enabled.y) {
+          if (shiftData != null && shiftData.enabled.y) {
             availableHeight = maximumClippingHeight;
           }
           if (noShift && !alignment) {
-            const xMin = max(overflow.left, 0);
-            const xMax = max(overflow.right, 0);
-            const yMin = max(overflow.top, 0);
-            const yMax = max(overflow.bottom, 0);
             if (isYAxis) {
-              availableWidth = width - 2 * (xMin !== 0 || xMax !== 0 ? xMin + xMax : max(overflow.left, overflow.right));
+              availableWidth = width - 2 * max(overflow.left, overflow.right);
             } else {
-              availableHeight = height - 2 * (yMin !== 0 || yMax !== 0 ? yMin + yMax : max(overflow.top, overflow.bottom));
+              availableHeight = height - 2 * max(overflow.top, overflow.bottom);
             }
           }
           await apply({
@@ -1639,27 +1504,43 @@ var Tourguide = (function (exports) {
         overflowY,
         display
       } = getComputedStyle$1(element);
-      return /auto|scroll|overlay|hidden|clip/.test(overflow + overflowY + overflowX) && !['inline', 'contents'].includes(display);
+      return /auto|scroll|overlay|hidden|clip/.test(overflow + overflowY + overflowX) && display !== 'inline' && display !== 'contents';
     }
     function isTableElement(element) {
-      return ['table', 'td', 'th'].includes(getNodeName(element));
+      return /^(table|td|th)$/.test(getNodeName(element));
     }
+
+    // Selectors the browser doesn't support throw, so they're removed after the
+    // first failure rather than throwing on every call.
+    const topLayerSelectors = [':popover-open', ':modal'];
     function isTopLayer(element) {
-      return [':popover-open', ':modal'].some(selector => {
+      // A form control named `matches` shadows the method on its <form>. Bail
+      // before it throws, which would otherwise remove a supported selector.
+      if (typeof element.matches !== 'function') {
+        return false;
+      }
+      for (let i = 0; i < topLayerSelectors.length;) {
         try {
-          return element.matches(selector);
-        } catch (e) {
-          return false;
+          if (element.matches(topLayerSelectors[i])) {
+            return true;
+          }
+          i++;
+        } catch (_e) {
+          topLayerSelectors.splice(i, 1);
         }
-      });
+      }
+      return false;
     }
+    const willChangeRe = /transform|translate|scale|rotate|perspective|filter/;
+    const containRe = /paint|layout|strict|content/;
+    const isNotNone = value => !!value && value !== 'none';
+    let isWebKitValue;
     function isContainingBlock(elementOrCss) {
-      const webkit = isWebKit();
       const css = isElement(elementOrCss) ? getComputedStyle$1(elementOrCss) : elementOrCss;
 
       // https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block#identifying_the_containing_block
       // https://drafts.csswg.org/css-transforms-2/#individual-transforms
-      return ['transform', 'translate', 'scale', 'rotate', 'perspective'].some(value => css[value] ? css[value] !== 'none' : false) || (css.containerType ? css.containerType !== 'normal' : false) || !webkit && (css.backdropFilter ? css.backdropFilter !== 'none' : false) || !webkit && (css.filter ? css.filter !== 'none' : false) || ['transform', 'translate', 'scale', 'rotate', 'perspective', 'filter'].some(value => (css.willChange || '').includes(value)) || ['paint', 'layout', 'strict', 'content'].some(value => (css.contain || '').includes(value));
+      return isNotNone(css.transform) || isNotNone(css.translate) || isNotNone(css.scale) || isNotNone(css.rotate) || isNotNone(css.perspective) || !isWebKit() && (isNotNone(css.backdropFilter) || isNotNone(css.filter)) || willChangeRe.test(css.willChange || '') || containRe.test(css.contain || '');
     }
     function getContainingBlock(element) {
       let currentNode = getParentNode(element);
@@ -1674,11 +1555,13 @@ var Tourguide = (function (exports) {
       return null;
     }
     function isWebKit() {
-      if (typeof CSS === 'undefined' || !CSS.supports) return false;
-      return CSS.supports('-webkit-backdrop-filter', 'none');
+      if (isWebKitValue == null) {
+        isWebKitValue = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('-webkit-backdrop-filter', 'none');
+      }
+      return isWebKitValue;
     }
     function isLastTraversableNode(node) {
-      return ['html', 'body', '#document'].includes(getNodeName(node));
+      return /^(html|body|#document)$/.test(getNodeName(node));
     }
     function getComputedStyle$1(element) {
       return getWindow(element).getComputedStyle(element);
@@ -1713,7 +1596,7 @@ var Tourguide = (function (exports) {
     function getNearestOverflowAncestor(node) {
       const parentNode = getParentNode(node);
       if (isLastTraversableNode(parentNode)) {
-        return node.ownerDocument ? node.ownerDocument.body : node.body;
+        return (node.ownerDocument || node).body || getDocumentElement(node);
       }
       if (isHTMLElement(parentNode) && isOverflowElement(parentNode)) {
         return parentNode;
@@ -1729,13 +1612,16 @@ var Tourguide = (function (exports) {
         traverseIframes = true;
       }
       const scrollableAncestor = getNearestOverflowAncestor(node);
-      const isBody = scrollableAncestor === ((_node$ownerDocument2 = node.ownerDocument) == null ? void 0 : _node$ownerDocument2.body);
+      const isBody = scrollableAncestor === ((_node$ownerDocument2 = node.ownerDocument) == null ? void 0 : _node$ownerDocument2.body) || scrollableAncestor === getDocumentElement(node);
       const win = getWindow(scrollableAncestor);
       if (isBody) {
         const frameElement = getFrameElement(win);
-        return list.concat(win, win.visualViewport || [], isOverflowElement(scrollableAncestor) ? scrollableAncestor : [], frameElement && traverseIframes ? getOverflowAncestors(frameElement) : []);
+        return list.concat(win, win.visualViewport || [],
+        // A template content document has neither a body nor a document element.
+        scrollableAncestor && isOverflowElement(scrollableAncestor) ? scrollableAncestor : [], frameElement && traverseIframes ? getOverflowAncestors(frameElement) : []);
+      } else {
+        return list.concat(scrollableAncestor, getOverflowAncestors(scrollableAncestor, [], traverseIframes));
       }
-      return list.concat(scrollableAncestor, getOverflowAncestors(scrollableAncestor, [], traverseIframes));
     }
     function getFrameElement(win) {
       return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
@@ -1777,20 +1663,13 @@ var Tourguide = (function (exports) {
         height,
         $
       } = getCssDimensions(domElement);
-      let x = ($ ? round(rect.width) : rect.width) / width;
-      let y = ($ ? round(rect.height) : rect.height) / height;
+      const x = ($ ? round(rect.width) : rect.width) / width;
+      const y = ($ ? round(rect.height) : rect.height) / height;
 
       // 0, NaN, or Infinity should always fallback to 1.
-
-      if (!x || !Number.isFinite(x)) {
-        x = 1;
-      }
-      if (!y || !Number.isFinite(y)) {
-        y = 1;
-      }
       return {
-        x,
-        y
+        x: x && Number.isFinite(x) ? x : 1,
+        y: y && Number.isFinite(y) ? y : 1
       };
     }
 
@@ -1809,10 +1688,7 @@ var Tourguide = (function (exports) {
       if (isFixed === void 0) {
         isFixed = false;
       }
-      if (!floatingOffsetParent || isFixed && floatingOffsetParent !== getWindow(element)) {
-        return false;
-      }
-      return isFixed;
+      return !!floatingOffsetParent && isFixed && floatingOffsetParent === getWindow(element);
     }
 
     function getBoundingClientRect(element, includeScale, isFixedStrategy, offsetParent) {
@@ -1824,27 +1700,22 @@ var Tourguide = (function (exports) {
       }
       const clientRect = element.getBoundingClientRect();
       const domElement = unwrapElement(element);
-      let scale = createCoords(1);
-      if (includeScale) {
-        if (offsetParent) {
-          if (isElement(offsetParent)) {
-            scale = getScale(offsetParent);
-          }
-        } else {
-          scale = getScale(element);
-        }
-      }
+
+      // A Window `offsetParent` has no scale. It must not reach `getScale`, which
+      // would read its `contextElement`: an element with that `id` is exposed as a
+      // named property on the Window.
+      const scale = includeScale && (!offsetParent || isElement(offsetParent)) ? getScale(offsetParent || element) : createCoords(1);
       const visualOffsets = shouldAddVisualOffsets(domElement, isFixedStrategy, offsetParent) ? getVisualOffsets(domElement) : createCoords(0);
       let x = (clientRect.left + visualOffsets.x) / scale.x;
       let y = (clientRect.top + visualOffsets.y) / scale.y;
       let width = clientRect.width / scale.x;
       let height = clientRect.height / scale.y;
-      if (domElement) {
+      if (domElement && offsetParent) {
         const win = getWindow(domElement);
-        const offsetWin = offsetParent && isElement(offsetParent) ? getWindow(offsetParent) : offsetParent;
+        const offsetWin = isElement(offsetParent) ? getWindow(offsetParent) : offsetParent;
         let currentWin = win;
         let currentIFrame = getFrameElement(currentWin);
-        while (currentIFrame && offsetParent && offsetWin !== currentWin) {
+        while (currentIFrame && offsetWin !== currentWin) {
           const iframeScale = getScale(currentIFrame);
           const iframeRect = currentIFrame.getBoundingClientRect();
           const css = getComputedStyle$1(currentIFrame);
@@ -1868,24 +1739,22 @@ var Tourguide = (function (exports) {
       });
     }
 
-    // If <html> has a CSS width greater than the viewport, then this will be
-    // incorrect for RTL.
-    function getWindowScrollBarX(element, rect) {
-      const leftScroll = getNodeScroll(element).scrollLeft;
-      if (!rect) {
-        return getBoundingClientRect(getDocumentElement(element)).left + leftScroll;
-      }
-      return rect.left + leftScroll;
+    function getCurrentCSSZoom(element) {
+      return element.currentCSSZoom || 1;
     }
 
-    function getHTMLOffset(documentElement, scroll, ignoreScrollbarX) {
-      if (ignoreScrollbarX === void 0) {
-        ignoreScrollbarX = false;
+    // If <html> has a CSS width greater than the viewport, then this will be
+    // incorrect for RTL.
+    function getWindowScrollBarX(html, rect) {
+      if (rect === void 0) {
+        rect = html.getBoundingClientRect();
       }
+      return rect.left + html.scrollLeft;
+    }
+
+    function getHTMLOffset(documentElement, scroll) {
       const htmlRect = documentElement.getBoundingClientRect();
-      const x = htmlRect.left + scroll.scrollLeft - (ignoreScrollbarX ? 0 :
-      // RTL <body> scrollbar.
-      getWindowScrollBarX(documentElement, htmlRect));
+      const x = htmlRect.left + scroll.scrollLeft - getWindowScrollBarX(documentElement, htmlRect);
       const y = htmlRect.top + scroll.scrollTop;
       return {
         x,
@@ -1902,8 +1771,7 @@ var Tourguide = (function (exports) {
       } = _ref;
       const isFixed = strategy === 'fixed';
       const documentElement = getDocumentElement(offsetParent);
-      const topLayer = elements ? isTopLayer(elements.floating) : false;
-      if (offsetParent === documentElement || topLayer && isFixed) {
+      if (offsetParent === documentElement) {
         return rect;
       }
       let scroll = {
@@ -1911,41 +1779,44 @@ var Tourguide = (function (exports) {
         scrollTop: 0
       };
       let scale = createCoords(1);
-      const offsets = createCoords(0);
-      const isOffsetParentAnElement = isHTMLElement(offsetParent);
-      if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
+      let offsetX = 0;
+      let offsetY = 0;
+      const isOffsetParentAnHTMLElement = isHTMLElement(offsetParent);
+      if (isOffsetParentAnHTMLElement || !isFixed) {
         if (getNodeName(offsetParent) !== 'body' || isOverflowElement(documentElement)) {
           scroll = getNodeScroll(offsetParent);
         }
-        if (isHTMLElement(offsetParent)) {
+        if (isOffsetParentAnHTMLElement) {
           const offsetRect = getBoundingClientRect(offsetParent);
           scale = getScale(offsetParent);
-          offsets.x = offsetRect.x + offsetParent.clientLeft;
-          offsets.y = offsetRect.y + offsetParent.clientTop;
+          offsetX = offsetRect.x + offsetParent.clientLeft * scale.x;
+          offsetY = offsetRect.y + offsetParent.clientTop * scale.y;
         }
       }
-      const htmlOffset = documentElement && !isOffsetParentAnElement && !isFixed ? getHTMLOffset(documentElement, scroll, true) : createCoords(0);
+      const htmlOffset = !isOffsetParentAnHTMLElement && !isFixed ? getHTMLOffset(documentElement, scroll) : createCoords(0);
+      if (!isElement(offsetParent) && elements) {
+        scale = createCoords(getCurrentCSSZoom(elements.floating));
+      }
       return {
         width: rect.width * scale.x,
         height: rect.height * scale.y,
-        x: rect.x * scale.x - scroll.scrollLeft * scale.x + offsets.x + htmlOffset.x,
-        y: rect.y * scale.y - scroll.scrollTop * scale.y + offsets.y + htmlOffset.y
+        x: rect.x * scale.x - scroll.scrollLeft * (isOffsetParentAnHTMLElement ? scale.x : 1) + offsetX + htmlOffset.x,
+        y: rect.y * scale.y - scroll.scrollTop * (isOffsetParentAnHTMLElement ? scale.y : 1) + offsetY + htmlOffset.y
       };
     }
 
     function getClientRects(element) {
-      return Array.from(element.getClientRects());
+      return element.getClientRects ? Array.from(element.getClientRects()) : [];
     }
 
     // Gets the entire size of the scrollable document area, even extending outside
     // of the `<html>` and `<body>` rect bounds if horizontally scrollable.
-    function getDocumentRect(element) {
-      const html = getDocumentElement(element);
-      const scroll = getNodeScroll(element);
-      const body = element.ownerDocument.body;
+    function getDocumentRect(html) {
+      const scroll = getNodeScroll(html);
+      const body = html.ownerDocument.body || html;
       const width = max(html.scrollWidth, html.clientWidth, body.scrollWidth, body.clientWidth);
       const height = max(html.scrollHeight, html.clientHeight, body.scrollHeight, body.clientHeight);
-      let x = -scroll.scrollLeft + getWindowScrollBarX(element);
+      let x = -scroll.scrollLeft + getWindowScrollBarX(html);
       const y = -scroll.scrollTop;
       if (getComputedStyle$1(body).direction === 'rtl') {
         x += max(html.clientWidth, body.clientWidth) - width;
@@ -1958,7 +1829,15 @@ var Tourguide = (function (exports) {
       };
     }
 
-    function getViewportRect(element, strategy) {
+    // Safety check: ensure the scrollbar space is reasonable in case this
+    // calculation is affected by unusual styles.
+    // Most scrollbars leave 15-18px of space.
+    const SCROLLBAR_MAX = 25;
+    function getViewportRect(element, strategy, rootBoundary) {
+      if (rootBoundary === void 0) {
+        rootBoundary = 'viewport';
+      }
+      const isLayoutViewport = rootBoundary === 'layoutViewport';
       const win = getWindow(element);
       const html = getDocumentElement(element);
       const visualViewport = win.visualViewport;
@@ -1967,12 +1846,42 @@ var Tourguide = (function (exports) {
       let x = 0;
       let y = 0;
       if (visualViewport) {
-        width = visualViewport.width;
-        height = visualViewport.height;
-        const visualViewportBased = isWebKit();
-        if (!visualViewportBased || visualViewportBased && strategy === 'fixed') {
-          x = visualViewport.offsetLeft;
-          y = visualViewport.offsetTop;
+        // Client coordinates are relative to the layout viewport, except in
+        // WebKit with an `absolute` strategy, where they are relative to the
+        // visual viewport.
+        const layoutRelativeClientCoords = !isWebKit() || strategy === 'fixed';
+        if (isLayoutViewport) {
+          if (!layoutRelativeClientCoords) {
+            x = -visualViewport.offsetLeft;
+            y = -visualViewport.offsetTop;
+          }
+        } else {
+          width = visualViewport.width;
+          height = visualViewport.height;
+          if (layoutRelativeClientCoords) {
+            x = visualViewport.offsetLeft;
+            y = visualViewport.offsetTop;
+          }
+        }
+      }
+      const htmlRect = html.getBoundingClientRect();
+      const windowScrollbarX = getWindowScrollBarX(html, htmlRect);
+      // `scrollbar-gutter: stable` on the <html> reserves gutter space that shrinks
+      // the visual width. In standards mode, only the border box reflects it. In
+      // quirks mode, `html.clientWidth` also shrinks, so compare it with the chosen
+      // viewport width instead. A left-side scrollbar (`windowScrollbarX > 0`) is
+      // already handled by `getHTMLOffset`/`visualViewport.width`; skip it here.
+      // `both-edges` also shifts the <html> origin by the inline-start gutter, so it
+      // fails that same check and stays uncorrected. The layout width is used
+      // rather than `htmlRect.width` so a root transform is not mistaken for one.
+      const reservedWidth = win.document.compatMode === 'BackCompat' ? width - html.clientWidth : html.clientWidth - html.offsetWidth * getCurrentCSSZoom(html);
+      if (windowScrollbarX <= 0 && reservedWidth > 0 && reservedWidth / getCurrentCSSZoom(html.ownerDocument.body || html) <= SCROLLBAR_MAX) {
+        // Only a declared gutter reserves space; any other narrowing of the <html>
+        // box (a margin, a width, a transform) must not be treated as one. Read
+        // last so the style lookup stays off the common path.
+        const scrollbarGutter = getComputedStyle$1(html).scrollbarGutter;
+        if (scrollbarGutter && scrollbarGutter !== 'auto') {
+          width -= reservedWidth;
         }
       }
       return {
@@ -1988,7 +1897,7 @@ var Tourguide = (function (exports) {
       const clientRect = getBoundingClientRect(element, true, strategy === 'fixed');
       const top = clientRect.top + element.clientTop;
       const left = clientRect.left + element.clientLeft;
-      const scale = isHTMLElement(element) ? getScale(element) : createCoords(1);
+      const scale = getScale(element);
       const width = element.clientWidth * scale.x;
       const height = element.clientHeight * scale.y;
       const x = left * scale.x;
@@ -2002,8 +1911,8 @@ var Tourguide = (function (exports) {
     }
     function getClientRectFromClippingAncestor(element, clippingAncestor, strategy) {
       let rect;
-      if (clippingAncestor === 'viewport') {
-        rect = getViewportRect(element, strategy);
+      if (clippingAncestor === 'viewport' || clippingAncestor === 'layoutViewport') {
+        rect = getViewportRect(element, strategy, clippingAncestor);
       } else if (clippingAncestor === 'document') {
         rect = getDocumentRect(getDocumentElement(element));
       } else if (isElement(clippingAncestor)) {
@@ -2019,13 +1928,6 @@ var Tourguide = (function (exports) {
       }
       return rectToClientRect(rect);
     }
-    function hasFixedPositionAncestor(element, stopNode) {
-      const parentNode = getParentNode(element);
-      if (parentNode === stopNode || !isElement(parentNode) || isLastTraversableNode(parentNode)) {
-        return false;
-      }
-      return getComputedStyle$1(parentNode).position === 'fixed' || hasFixedPositionAncestor(parentNode, stopNode);
-    }
 
     // A "clipping ancestor" is an `overflow` element with the characteristic of
     // clipping (or hiding) child elements. This returns all clipping ancestors
@@ -2035,8 +1937,8 @@ var Tourguide = (function (exports) {
       if (cachedResult) {
         return cachedResult;
       }
-      let result = getOverflowAncestors(element, [], false).filter(el => isElement(el) && getNodeName(el) !== 'body');
-      let currentContainingBlockComputedStyle = null;
+      let result = getOverflowAncestors(element, [], false).filter(el => isElement(el) && !isLastTraversableNode(el));
+      let lastKeptComputedStyle = null;
       const elementIsFixed = getComputedStyle$1(element).position === 'fixed';
       let currentNode = elementIsFixed ? getParentNode(element) : element;
 
@@ -2044,16 +1946,27 @@ var Tourguide = (function (exports) {
       while (isElement(currentNode) && !isLastTraversableNode(currentNode)) {
         const computedStyle = getComputedStyle$1(currentNode);
         const currentNodeIsContaining = isContainingBlock(currentNode);
-        if (!currentNodeIsContaining && computedStyle.position === 'fixed') {
-          currentContainingBlockComputedStyle = null;
-        }
-        const shouldDropCurrentNode = elementIsFixed ? !currentNodeIsContaining && !currentContainingBlockComputedStyle : !currentNodeIsContaining && computedStyle.position === 'static' && !!currentContainingBlockComputedStyle && ['absolute', 'fixed'].includes(currentContainingBlockComputedStyle.position) || isOverflowElement(currentNode) && !currentNodeIsContaining && hasFixedPositionAncestor(element, currentNode);
+        // Position of the containing block chain below the current node. A fixed
+        // element whose containing block hasn't been found yet is a fixed chain.
+        const lastPosition = lastKeptComputedStyle ? lastKeptComputedStyle.position : elementIsFixed ? 'fixed' : '';
+
+        // A non-containing ancestor does not clip the element when the chain
+        // below it escapes it: a fixed chain escapes all ancestors up to the
+        // next containing block, an absolute chain escapes static ancestors.
+        const shouldDropCurrentNode = !currentNodeIsContaining && (lastPosition === 'fixed' || lastPosition === 'absolute' && computedStyle.position === 'static');
         if (shouldDropCurrentNode) {
           // Drop non-containing blocks.
           result = result.filter(ancestor => ancestor !== currentNode);
         } else {
-          // Record last containing block for next iteration.
-          currentContainingBlockComputedStyle = computedStyle;
+          // The kept node carries the chain position for the next iteration.
+          lastKeptComputedStyle = computedStyle;
+        }
+        if (isTopLayer(currentNode)) {
+          // Descendants can be clipped within the top layer, but ancestors of
+          // the top-layer element cannot clip them.
+          const externalAncestors = getOverflowAncestors(currentNode, [], false);
+          result = result.filter(ancestor => !externalAncestors.includes(ancestor));
+          break;
         }
         currentNode = getParentNode(currentNode);
       }
@@ -2072,20 +1985,23 @@ var Tourguide = (function (exports) {
       } = _ref;
       const elementClippingAncestors = boundary === 'clippingAncestors' ? isTopLayer(element) ? [] : getClippingElementAncestors(element, this._c) : [].concat(boundary);
       const clippingAncestors = [...elementClippingAncestors, rootBoundary];
-      const firstClippingAncestor = clippingAncestors[0];
-      const clippingRect = clippingAncestors.reduce((accRect, clippingAncestor) => {
-        const rect = getClientRectFromClippingAncestor(element, clippingAncestor, strategy);
-        accRect.top = max(rect.top, accRect.top);
-        accRect.right = min(rect.right, accRect.right);
-        accRect.bottom = min(rect.bottom, accRect.bottom);
-        accRect.left = max(rect.left, accRect.left);
-        return accRect;
-      }, getClientRectFromClippingAncestor(element, firstClippingAncestor, strategy));
+      const firstRect = getClientRectFromClippingAncestor(element, clippingAncestors[0], strategy);
+      let top = firstRect.top;
+      let right = firstRect.right;
+      let bottom = firstRect.bottom;
+      let left = firstRect.left;
+      for (let i = 1; i < clippingAncestors.length; i++) {
+        const rect = getClientRectFromClippingAncestor(element, clippingAncestors[i], strategy);
+        top = max(rect.top, top);
+        right = min(rect.right, right);
+        bottom = min(rect.bottom, bottom);
+        left = max(rect.left, left);
+      }
       return {
-        width: clippingRect.right - clippingRect.left,
-        height: clippingRect.bottom - clippingRect.top,
-        x: clippingRect.left,
-        y: clippingRect.top
+        width: right - left,
+        height: bottom - top,
+        x: left,
+        y: top
       };
     }
 
@@ -2100,8 +2016,8 @@ var Tourguide = (function (exports) {
       };
     }
 
-    function getRectRelativeToOffsetParent(element, offsetParent, strategy) {
-      const isOffsetParentAnElement = isHTMLElement(offsetParent);
+    function getRectRelativeToOffsetParent(element, offsetParent, strategy, floating) {
+      const isOffsetParentAnHTMLElement = isHTMLElement(offsetParent);
       const documentElement = getDocumentElement(offsetParent);
       const isFixed = strategy === 'fixed';
       const rect = getBoundingClientRect(element, true, isFixed, offsetParent);
@@ -2109,29 +2025,35 @@ var Tourguide = (function (exports) {
         scrollLeft: 0,
         scrollTop: 0
       };
-      const offsets = createCoords(0);
-      if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
+      let offsetX = 0;
+      let offsetY = 0;
+      if (isOffsetParentAnHTMLElement || !isFixed) {
         if (getNodeName(offsetParent) !== 'body' || isOverflowElement(documentElement)) {
           scroll = getNodeScroll(offsetParent);
         }
-        if (isOffsetParentAnElement) {
+        if (isOffsetParentAnHTMLElement) {
           const offsetRect = getBoundingClientRect(offsetParent, true, isFixed, offsetParent);
-          offsets.x = offsetRect.x + offsetParent.clientLeft;
-          offsets.y = offsetRect.y + offsetParent.clientTop;
-        } else if (documentElement) {
-          // If the <body> scrollbar appears on the left (e.g. RTL systems). Use
-          // Firefox with layout.scrollbar.side = 3 in about:config to test this.
-          offsets.x = getWindowScrollBarX(documentElement);
+          offsetX = offsetRect.x + offsetParent.clientLeft;
+          offsetY = offsetRect.y + offsetParent.clientTop;
         }
       }
-      const htmlOffset = documentElement && !isOffsetParentAnElement && !isFixed ? getHTMLOffset(documentElement, scroll) : createCoords(0);
-      const x = rect.left + scroll.scrollLeft - offsets.x - htmlOffset.x;
-      const y = rect.top + scroll.scrollTop - offsets.y - htmlOffset.y;
+
+      // If the <body> scrollbar appears on the left (e.g. RTL systems). Use
+      // Firefox with layout.scrollbar.side = 3 in about:config to test this.
+      if (!isOffsetParentAnHTMLElement) {
+        offsetX = getWindowScrollBarX(documentElement);
+      }
+      const htmlOffset = !isOffsetParentAnHTMLElement && !isFixed ? getHTMLOffset(documentElement, scroll) : createCoords(0);
+
+      // When the offsetParent is the Window, every term above is in viewport
+      // pixels, but the coords are written as `left`/`top` on the floating element,
+      // which resolves them in its own CSS-zoom space.
+      const zoom = isElement(offsetParent) ? 1 : getCurrentCSSZoom(floating);
       return {
-        x,
-        y,
-        width: rect.width,
-        height: rect.height
+        x: (rect.left + scroll.scrollLeft - offsetX - htmlOffset.x) / zoom,
+        y: (rect.top + scroll.scrollTop - offsetY - htmlOffset.y) / zoom,
+        width: rect.width / zoom,
+        height: rect.height / zoom
       };
     }
 
@@ -2190,7 +2112,7 @@ var Tourguide = (function (exports) {
       const getDimensionsFn = this.getDimensions;
       const floatingDimensions = await getDimensionsFn(data.floating);
       return {
-        reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
+        reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy, data.floating),
         floating: {
           x: 0,
           y: 0,
@@ -2292,11 +2214,9 @@ var Tourguide = (function (exports) {
       // multiple lifecycle resets re-use the same result. It only lives for a
       // single call. If other functions become expensive, we can add them as well.
       const cache = new Map();
-      const mergedOptions = {
-        platform,
-        ...options
-      };
+      const mergedOptions = options != null ? options : {};
       const platformWithCache = {
+        ...platform,
         ...mergedOptions.platform,
         _c: cache
       };
@@ -2334,38 +2254,34 @@ var Tourguide = (function (exports) {
        * @param options.padding - The number of pixels to keep as padding from the edges of the viewport.
        * @returns A middleware function that adjusts the position of the floating element if it is about to go out of bounds.
        */
-      _Position.keepinview = _ref => {
-        let {
-          padding = 0
-        } = _ref;
-        return {
-          name: "keepinview",
-          fn(_ref2) {
-            let {
-              x,
-              y,
-              rects,
-              middlewareData
-            } = _ref2;
-            const viewDimentions = getWindowComputedView();
-            const _x = clamp$1(x, viewDimentions.left + padding, viewDimentions.right - rects.floating.width - padding);
-            const _y = clamp$1(y, viewDimentions.top + padding, viewDimentions.bottom - rects.floating.height - padding);
-            const dx = x - _x;
-            const dy = y - _y;
-            const {
-              arrow
-            } = middlewareData;
-            if (arrow) {
-              if (arrow.x && dx) arrow.x += dx;
-              if (arrow.y && dy) arrow.y += dy;
-            }
-            return {
-              x: _x,
-              y: _y
-            };
+      _Position.keepinview = ({
+        padding = 0
+      }) => ({
+        name: "keepinview",
+        fn({
+          x,
+          y,
+          rects,
+          middlewareData
+        }) {
+          const viewDimentions = getWindowComputedView();
+          const _x = clamp$1(x, viewDimentions.left + padding, viewDimentions.right - rects.floating.width - padding);
+          const _y = clamp$1(y, viewDimentions.top + padding, viewDimentions.bottom - rects.floating.height - padding);
+          const dx = x - _x;
+          const dy = y - _y;
+          const {
+            arrow
+          } = middlewareData;
+          if (arrow) {
+            if (arrow.x && dx) arrow.x += dx;
+            if (arrow.y && dy) arrow.y += dy;
           }
-        };
-      };
+          return {
+            x: _x,
+            y: _y
+          };
+        }
+      });
       /**
        * Generates a middleware that positions the floating element fixed relative to the viewport.
        * @param options - An object containing optional properties for the placement and padding.
@@ -2376,13 +2292,12 @@ var Tourguide = (function (exports) {
       _Position.positionfixed = options => ({
         name: "positionInView",
         options,
-        fn(_ref3) {
-          let {
-            x,
-            y,
-            rects,
-            elements
-          } = _ref3;
+        fn({
+          x,
+          y,
+          rects,
+          elements
+        }) {
           let _x = x,
             _y = y;
           const {
@@ -2425,10 +2340,9 @@ var Tourguide = (function (exports) {
       });
       _Position.positionabsolute = () => ({
         name: "positionabsolute",
-        fn(_ref4) {
-          let {
-            elements
-          } = _ref4;
+        fn({
+          elements
+        }) {
           elements.floating.style.position = "absolute";
           return {
             data: {}
@@ -2493,8 +2407,7 @@ var Tourguide = (function (exports) {
       }
       _Position.offsetAssist = offsetAssist;
       _Position.offset = offset(offsetAssist);
-      function position(reference, tooltip) {
-        let middleware = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+      function position(reference, tooltip, middleware = []) {
         return computePosition(reference, tooltip, {
           middleware
         }).then(data => {
@@ -2614,7 +2527,7 @@ var Tourguide = (function (exports) {
       /**
        * A unique identifier for the step, generated using GUID().
        */
-      uid = (() => GUID())();
+      uid = GUID();
       /**
        * The context in which the step is placed, typically a Tour object.
        */
@@ -2689,7 +2602,7 @@ var Tourguide = (function (exports) {
      * Represents a step in a tour, attached to a specific element, that includes a popover with an image, title, content, and layout options.
      */
     class PopoverStep extends Step {
-      static Style = (() => PopoverStep$1)();
+      static Style = PopoverStep$1;
       get _image() {
         return this.context.helpers.u(`<figure class="guided-tour-step-image">${this.data.image ? `<img src="${this.data.image}" />` : ""}</figure>`);
       }
@@ -2700,10 +2613,7 @@ var Tourguide = (function (exports) {
             </div>`);
         if (Array.isArray(this.data.actions) && this.data.actions.length > 0) {
           const actions = this.context.helpers.u(`<div class="guided-tour-step-actions">
-                    ${this.data.actions.map((action, index) => `<${action.href ? "a" : "button"} ${function () {
-        let attrs = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-        return Object.keys(attrs).map(key => `${key}="${attrs[key]}"`).join(" ");
-      }(action.attributes)} class="button${action.primary ? " primary" : ""}" data-index="${index}">${action.label}</${action.href ? "a" : "button"}>`).join("")}
+                    ${this.data.actions.map((action, index) => `<${action.href ? "a" : "button"} ${((attrs = {}) => Object.keys(attrs).map(key => `${key}="${attrs[key]}"`).join(" "))(action.attributes)} class="button${action.primary ? " primary" : ""}" data-index="${index}">${action.label}</${action.href ? "a" : "button"}>`).join("")}
                 </div>`);
           actions.find("a, button").on("click", e => {
             const action = this.data.actions[parseInt((e?.target).dataset.index)];
@@ -3291,22 +3201,22 @@ var Tourguide = (function (exports) {
      * ```
      */
     class Tour {
-      static DefaultKeyNavOptions = (() => defaultKeyNavOptions)();
-      static DefaultTourStyles = (() => defaultStyle)();
-      static DefaultTourOptions = (() => defaultOptions)();
-      static ActionHandler = (() => ActionHandler)();
-      static ContentDecorator = (() => ContentDecorator)();
-      static Abstracts = (() => Abstracts)();
-      static Helpers = (() => ({
+      static DefaultKeyNavOptions = defaultKeyNavOptions;
+      static DefaultTourStyles = defaultStyle;
+      static DefaultTourOptions = defaultOptions;
+      static ActionHandler = ActionHandler;
+      static ContentDecorator = ContentDecorator;
+      static Abstracts = Abstracts;
+      static Helpers = {
         u,
         ...Utils
-      }))();
+      };
       _steps = [];
       _current = 0;
       _active = false;
       _ready = false;
       _complete = false;
-      _stepsSrc = (() => StepsSource.DOM)();
+      _stepsSrc = StepsSource.DOM;
       _initialposition = null;
       /**
        * Get the cache manager instance. If it doesn't exist, create a new one using the factory provided in options.
@@ -3379,8 +3289,7 @@ var Tourguide = (function (exports) {
        * Creates an instance of GuidedTour.
        * @param options - The configuration options for the guided tour.
        */
-      constructor() {
-        let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+      constructor(options = {}) {
         this._options = Object.assign({}, defaultOptions, options, {
           style: Color.setAutoColors(defaultStyle, options.style || {})
         });
@@ -3503,8 +3412,7 @@ var Tourguide = (function (exports) {
        * @param type - The type of the custom event.
        * @param detail - Additional data to be included in the event.
        */
-      _triggerCustomEvent(type) {
-        let detail = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : this;
+      _triggerCustomEvent(type, detail = this) {
         const customEvent = new CustomEvent(type, {
           bubbles: false,
           cancelable: false,
@@ -3529,8 +3437,7 @@ var Tourguide = (function (exports) {
        * Starts the tour from a specific step.
        * @param step - The index of the step to start from.
        */
-      start() {
-        let step = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
+      start(step = 0) {
         if (this._ready) {
           this._complete = false;
           if (this._stepsSrc === StepsSource.DOM) {
@@ -3718,3 +3625,7 @@ var Tourguide = (function (exports) {
     return exports;
 
 })({});
+(function (root) {
+  var lib = root.Tourguide;
+  if (lib && lib.default) root.Tourguide = Object.assign(lib.default, lib);
+})(typeof globalThis !== "undefined" ? globalThis : self);

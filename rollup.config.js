@@ -39,15 +39,28 @@ const plugins = [
   babelplugin,
   filesize(),
 ]
+// With a script tag, `Tourguide` is the class itself; the named exports stay available on it.
+const globalClass = `(function (root) {
+  var lib = root.Tourguide;
+  if (lib && lib.default) root.Tourguide = Object.assign(lib.default, lib);
+})(typeof globalThis !== "undefined" ? globalThis : self);`;
 // eslint-disable-next-line import/no-anonymous-default-export
 export default [{
   input: pkg.src,
-  output: {
+  output: [{
     format: "iife",
     "name": "Tourguide",
     "strict": true,
+    footer: globalClass,
     file: pkg.main
-  },
+  }, {
+    format: "iife",
+    "name": "Tourguide",
+    "strict": true,
+    footer: globalClass,
+    file: pkg.main.replace(".js", ".min.js"),
+    plugins: [terser()]
+  }],
   plugins: [
     // eslint({
     //   fix: true,
@@ -57,13 +70,6 @@ export default [{
     // }),
     ...plugins
   ]
-}, {
-  input: pkg.main,
-  output: {
-    format: "cjs",
-    file: pkg.main.replace(".js", ".min.js")
-  },
-  plugins: [terser()]
 }, {
   input: pkg.src,
   output: {
@@ -76,6 +82,7 @@ export default [{
   output: {
     format: "umd",
     "name": "Tourguide",
+    footer: globalClass,
     file: pkg.module.replace(".esm.js", ".umd.js")
   },
   plugins: plugins
